@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEMOR_IA — Presentación | AiCHEMIST</title>
+  <style>
+    @font-face {
+      font-family: "Manrope";
+      src: url("/fonts/manrope-latin-wght-normal.woff2") format("woff2");
+      font-weight: 200 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --paper: #F7F6F2;
+      --surface: #FFFFFF;
+      --surface-2: #EFEEEA;
+      --ink: #0A0A0A;
+      --ink-2: #4A4A46;
+      --line: #E4E2DC;
+      --highlight: #00FF00;
+      --action: #FD007A;
+      --action-ink: #FFFFFF;
+      --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Vista en pantalla: lienzo 960x540 centrado y escalado */
+    .deck {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 24px 84px;
+    }
+
+    .slide {
+      display: none;
+      width: 960px;
+      height: 540px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 32px 44px 28px;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    .slide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--highlight);
+    }
+
+    .brand {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .brand-light { font-weight: 300; }
+    .brand-bold { font-weight: 700; }
+    .brand-lg { font-size: 32px; letter-spacing: 0.2em; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background: var(--ink);
+      color: var(--surface);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .meta {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-2);
+    }
+
+    .hl {
+      background: var(--highlight);
+      color: var(--ink);
+      padding: 1px 6px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+      padding: 12px 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 38px;
+      font-weight: 300;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1.16;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    /* Cuerpo >= 18px en lienzo 960x540 (sección 6) */
+    p, li {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.42;
+      color: var(--ink-2);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-soft {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 18px;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 10px 26px;
+      border-radius: 9999px;
+      background: var(--action);
+      color: var(--action-ink);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+      width: fit-content;
+    }
+
+    .clean-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .clean-list li {
+      padding-left: 18px;
+      position: relative;
+      color: var(--ink);
+    }
+
+    .clean-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 11px;
+      width: 8px;
+      height: 2px;
+      background: var(--ink);
+    }
+
+    .screens-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+
+    .screen-shot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .screen-shot img {
+      width: 164px;
+      height: 330px;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+    }
+
+    .screen-shot span {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--line);
+      padding-top: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    /* Controles */
+    .controls {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 60px;
+      padding: 0 32px;
+      background: rgba(247, 246, 242, 0.96);
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 50;
+    }
+
+    .nav-btn {
+      min-height: 38px;
+      padding: 0 16px;
+      border-radius: 9999px;
+      border: 1.5px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    /* Exportar a PDF: 960x540 px exacto (10in x 5.625in), 1 lámina = 1 página */
+    @media print {
+      @page {
+        size: 960px 540px;
+        margin: 0;
+      }
+      html, body {
+        background: var(--paper) !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .controls { display: none !important; }
+      .deck {
+        display: block;
+        padding: 0;
+        min-height: auto;
+      }
+      .slide {
+        display: flex !important;
+        border: none;
+        width: 960px;
+        height: 540px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        break-after: page;
+        page-break-after: always;
+      }
+      .slide:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck">
+    <!-- 1. PORTADA -->
+    <section class="slide active" data-title="Portada">
+      <header class="slide-header">
+        <span class="pill">AiCHEMIST · Código abierto</span>
+        <span class="meta">Apache-2.0</span>
+      </header>
+      <div class="body" style="flex-direction:row; align-items:center; justify-content:space-between; gap:32px;">
+        <div style="display:flex; flex-direction:column; gap:18px; max-width:600px;">
+          <div class="brand brand-lg"><span class="brand-light">MEMOR_</span><span class="brand-bold">IA</span></div>
+          <h1>Ejercicios de reminiscencia hechos con <span class="hl">tus propios recuerdos</span>.</h1>
+          <p>Una app gratuita y abierta de <strong>AiCHEMIST</strong> para adultos mayores y sus familias. Las fotos y los relatos se quedan en el dispositivo.</p>
+          <a class="cta" href="https://memoria.aichemist.solutions" target="_blank" rel="noopener noreferrer">memoria.aichemist.solutions</a>
+        </div>
+        <svg width="210" height="210" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+          <circle cx="80" cy="80" r="72" stroke="#0A0A0A" stroke-width="1" stroke-dasharray="2 7" opacity="0.35"/>
+          <circle cx="80" cy="80" r="54" stroke="#0A0A0A" stroke-width="1" opacity="0.55"/>
+          <circle cx="134" cy="80" r="3.5" fill="#0A0A0A"/>
+          <circle cx="80" cy="80" r="36" stroke="#0A0A0A" stroke-width="1.2" opacity="0.88"/>
+          <circle cx="80" cy="80" r="20" stroke="#00FF00" stroke-width="2.4"/>
+        </svg>
+      </div>
+      <footer class="slide-footer">
+        <span>Prototipo construido y probado técnicamente</span>
+        <span>01 / 11</span>
+      </footer>
+    </section>
+
+    <!-- 2. EL PROBLEMA -->
+    <section class="slide" data-title="El problema">
+      <header class="slide-header">
+        <span class="pill">01 · El problema</span>
+        <span class="brand"><span class="brand-light">MEMOR_</span><span class="brand-bold">IA</span></span>
+      </header>
+      <div class="body">
+        <h2>Ejercitar la memoria suele ser <span class="hl">frío o frustrante</span>.</h2>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Lo que hoy existe</h3>
+            <p>Ejercicios genéricos con fotos desconocidas, pantallas recargadas, letras chicas y puntajes que generan frustración cuando cuesta recordar.</p>
+          </article>
+          <article class="card">
+            <h3>Lo que necesitan las familias</h3>
+            <p>Una rutina diaria de 5 a 8 minutos con fotos propias, cálida, accesible y sin subir la historia familiar a servidores comerciales.</p>
+          </article>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>Herramienta de bienestar, no dispositivo médico</span>
+        <span>02 / 11</span>
+      </footer>
+    </section>
+
+    <!-- 3. LA EXPERIENCIA (antes que los principios) -->
+    <section class="slide" data-title="Cómo funciona">
+      <header class="slide-header">
+        <span class="pill">02 · La experiencia</span>
+        <span class="brand"><span class="brand-light">MEMOR_</span><span class="brand-bold">IA</span></span>
+      </header>
+      <div class="body">
+        <h2>Del álbum de fotos a la <span class="hl">charla diaria</span>.</h2>
+        <div class="grid-3">
+          <article class="card">
+            <h3>1. El familiar arma el baúl</h3>
+            <p>Sube fotos o fotografía un álbum en papel y anota quiénes están, dónde y cuándo, más o menos.</p>
+          </article>
+          <article class="card">
+            <h3>2. La persona conversa</h3>
+            <p>Cada día ve una foto grande y charla a su ritmo por voz o texto, seguido de un quiz corto sin "incorrecto".</p>
+          </article>
+          <article class="card">
+            <h3>3. El relato vuelve al baúl</h3>
+            <p>Al terminar elige si guarda lo que contó para enriquecer las próximas conversaciones.</p>
+          </article>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>Una idea y una acción principal por pantalla</span>
+        <span>03 / 11</span>
+      </footer>
+    </section>
+
+    <!-- 4. CAPTURAS REALES DE LA APP (reemplaza paleta) -->
+    <section class="slide" data-title="La app en vivo">
+      <header class="slide-header">
+        <span class="pill">03 · Pantallas reales</span>
+        <span class="brand"><span class="brand-light">MEMOR_</span><span class="brand-bold">IA</span></span>
+      </header>
+      <div class="body">
+        <div class="screens-row">
+          <figure class="screen-shot" style="margin:0;">
+            <img src="/capturas/inicio.png" alt="Pantalla de inicio de Memor_IA" />
+            <span>Inicio</span>
+          </figure>
+          <figure class="screen-shot" style="margin:0;">
+            <img src="/capturas/recuerdo-del-dia.png" alt="Pantalla de Recuerdo del día" />
+            <span>Recuerdo del día</span>
+          </figure>
+          <figure class="screen-shot" style="margin:0;">
+            <img src="/capturas/cierre.png" alt="Pantalla de Cierre de sesión" />
+            <span>Cierre y racha</span>
+          </figure>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>Capturas generadas sobre el baúl de demostración (sin fotos reales de personas)</span>
+        <span>04 / 11</span>
+      </footer>
+    </section>
+
+    <!-- 5. PRINCIPIOS -->
+    <section class="slide" data-title="Principios">
+      <header class="slide-header">
+        <span class="pill">04 · Principios</span>
+        <span class="brand"><span class="brand-light">MEMOR_</span><span class="brand-bold">IA</span></span>
+      </header>
+      <div class="body">
+        <h2>Cinco reglas que <span class="hl">no se negocian</span>.</h2>
+        <ul class="clean-list">
+          <li><strong>1. Las fotos y los relatos se quedan en el dispositivo.</strong> Nada sale sin permiso explícito.</li>
+          <li><strong>2. Diseñada para no inventar recuerdos.</strong> Cada mensaje se verifica contra lo cargado en el baúl.</li>
+          <li><strong>3. Gratis y sin rastreo.</strong> Sin pagos, sin publicidad ni analítica de terceros.</li>
+          <li><strong>4. Accesible por diseño.</strong> Letra base de 20 px, botones grandes y uso completo sin voz.</li>
+          <li><strong>5. Complemento del cuidado humano.</strong> No diagnostica ni reemplaza profesionales de la salud.</li>
+        </ul>
+      </div>
+      <footer class="slide-footer">
+        <span>Ordenados por prioridad estricta</span>
+        <span>05 / 11</span>
+      </footer>
+    </section>
+
+    <!-- 6. CÓMO CUIDA LA CONVERSACIÓN -->
+    <section class="slide" data-title="Cuidado y veracidad">
+      <header class="slide-header">
+        <span class="pill">05 · Cómo cuida</span>
+        <span class="brand"><span class="brand-light">MEMOR_</span><span class="brand-bold">IA</span></span>
+      </header>
+      <div class="body">
+        <h2>Un equipo de agentes que <span class="hl">acompaña y verifica</span>.</h2>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Compañero</h3>
+            <p>Conversa con calidez en español rioplatense usando solo los datos cargados en el baúl.</p>
+          </article>
+          <article class="card">
+            <h3>Verificador</h3>
+            <p>Revisa cada borrador antes de mostrarlo. Si aparece un dato sin respaldo, lo bloquea y usa una pregunta segura.</p>
+          </article>
+          <article class="card">
+            <h3>Guardián</h3>
+            <p>Si detecta angustia o confusión, propone una pausa serena y deja a un toque la llamada a un familiar.</p>
+          </article>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>El agente avisa. Una persona siempre decide.</span>
+        <span>06 / 11</span>
+      </footer>
+    </section>
+
+    <!-- 7. PRIVACIDAD E IA -->
+    <section class="slide" data-title="Privacidad e IA">
+      <header class="slide-header">
+        <span class="pill">06 · Privacidad e IA</span>
+        <span class="brand"><span class="brand-light">MEMOR_</span><span class="brand-bold">IA</span></span>
+      </header>
+      <div class="body">
+        <h2>La app muestra siempre <span class="hl">qué modo de IA está activo</span>.</h2>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Modo local</h3>
+            <p>Corre en el propio dispositivo tras una descarga única. Durante los ejercicios no sale ningún dato.</p>
+          </article>
+          <article class="card">
+            <h3>Nube patrocinada</h3>
+            <p>Para equipos sin soporte local. Envía solo texto, nunca fotos, y no guarda registros.</p>
+          </article>
+          <article class="card">
+            <h3>Proveedor propio</h3>
+            <p>Familias o instituciones pueden conectar su propio servicio guardando la clave solo en el dispositivo.</p>
+          </article>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>Cero peticiones a terceros; ninguna imagen sale del dispositivo</span>
+        <span>07 / 11</span>
+      </footer>
+    </section>
+
+    <!-- 8. ESTADO ACTUAL -->
+    <section class="slide" data-title="Estado actual">
+      <header class="slide-header">
+        <span class="pill">07 · Estado actual</span>
+        <span class="brand"><span class="brand-light">MEMOR_</span><span class="brand-bold">IA</span></span>
+      </header>
+      <div class="body">
+        <h2>Prototipo <span class="hl">construido y probado técnicamente</span>.</h2>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Resultados en pruebas internas</h3>
+            <ul class="clean-list">
+              <li>45 de 45 mensajes con datos inventados bloqueados por el Verificador.</li>
+              <li>17 situaciones de angustia o confusión detectadas en pruebas del Guardián.</li>
+              <li>Cero peticiones a terceros; ninguna imagen sale del dispositivo.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Qué falta antes de escalar</h3>
+            <ul class="clean-list">
+              <li>Piloto real con familias y adultos mayores.</li>
+              <li>Revisión clínica de los ejercicios por profesionales de la salud.</li>
+              <li>Ajustes de ritmo y lenguaje según esa devolución.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>Memor_IA es una herramienta de bienestar. No diagnostica ni es un tratamiento.</span>
+        <span>08 / 11</span>
+      </footer>
+    </section>
+
+    <!-- 9. PEDIDO / CONVOCATORIA -->
+    <section class="slide" data-title="Cómo sumarte">
+      <header class="slide-header">
+        <span class="pill">08 · Convocatoria abierta</span>
+        <span class="brand"><span class="brand-light">MEMOR_</span><span class="brand-bold">IA</span></span>
+      </header>
+      <div class="body">
+        <h2>Buscamos <span class="hl">familias, profesionales y comunidad</span>.</h2>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Familias para el piloto</h3>
+            <p>Probar la app durante dos semanas con recuerdos propios y contarnos qué funcionó y qué mejorar.</p>
+          </article>
+          <article class="card">
+            <h3>Profesionales de la salud</h3>
+            <p>Revisar las consignas de los ejercicios y acompañar la validación del enfoque de reminiscencia.</p>
+          </article>
+          <article class="card">
+            <h3>Contribuidores abiertos</h3>
+            <p>Sumar nuevos ejercicios, idiomas y mejoras de accesibilidad en el repositorio Apache-2.0.</p>
+          </article>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>Contacto para el piloto: hola@aichemist.solutions</span>
+        <span>09 / 11</span>
+      </footer>
+    </section>
+
+    <!-- 10. CRÉDITOS -->
+    <section class="slide" data-title="Créditos">
+      <header class="slide-header">
+        <span class="pill">AiCHEMIST.solutions</span>
+        <span class="meta">Créditos y licencia</span>
+      </header>
+      <div class="body">
+        <div class="brand brand-lg"><span class="brand-light">MEMOR_</span><span class="brand-bold">IA</span></div>
+        <h2>Un desarrollo abierto de <span class="hl">AiCHEMIST</span>.</h2>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Idea original y equipo creativo</h3>
+            <p style="color:var(--ink); font-weight:600;">Gustavo Marioni, Juan Dupuoy y Erwin Vergara.</p>
+          </article>
+          <article class="card">
+            <h3>Desarrollo y mantenimiento</h3>
+            <p style="color:var(--ink); font-weight:600;">AiCHEMIST</p>
+            <p>aichemist.solutions</p>
+          </article>
+          <article class="card">
+            <h3>Licencia abierta</h3>
+            <p style="color:var(--ink); font-weight:600;">Apache-2.0</p>
+            <p>La marca Memor_IA es de AiCHEMIST.</p>
+          </article>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>© 2026 AiCHEMIST S.A. · memoria.aichemist.solutions</span>
+        <span>10 / 11</span>
+      </footer>
+    </section>
+
+    <!-- 11. ANEXO TÉCNICO -->
+    <section class="slide" data-title="Anexo técnico">
+      <header class="slide-header">
+        <span class="pill">Anexo técnico</span>
+        <span class="brand"><span class="brand-light">MEMOR_</span><span class="brand-bold">IA</span></span>
+      </header>
+      <div class="body">
+        <h2>Stack y arquitectura de la Fase 1</h2>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Aplicación y datos</h3>
+            <ul class="clean-list">
+              <li>Next.js App Router, TypeScript estricto y PWA sin conexión.</li>
+              <li>Almacenamiento local en IndexedDB (Dexie) con exportar/importar ZIP.</li>
+              <li>Packs declarativos en YAML y catálogo i18n en español rioplatense.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Agentes, modelos y pruebas</h3>
+            <ul class="clean-list">
+              <li>Interfaz ModelProvider: WebLLM (WebGPU), proxy solo-texto /api/infer y proveedor propio.</li>
+              <li>Contratos tipados con FactSheet y reglas deterministas primero.</li>
+              <li>Baterías automáticas en Vitest y captura de red en Playwright.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>Especificación completa en docs/MEMOR_IA_SPEC.md</span>
+        <span>11 / 11</span>
+      </footer>
+    </section>
+  </main>
+
+  <nav class="controls" aria-label="Navegación del deck">
+    <span id="counter" class="meta">01 / 11</span>
+    <div style="display:flex; gap:10px;">
+      <button type="button" class="nav-btn" id="prevBtn">← Anterior</button>
+      <button type="button" class="nav-btn" id="nextBtn">Siguiente →</button>
+      <button type="button" class="nav-btn" id="printBtn">PDF</button>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const counter = document.getElementById("counter");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const printBtn = document.getElementById("printBtn");
+      let current = 0;
+
+      function pad(n) { return String(n).padStart(2, "0"); }
+
+      function render(index) {
+        current = Math.max(0, Math.min(slides.length - 1, index));
+        slides.forEach((s, i) => s.classList.toggle("active", i === current));
+        counter.textContent = pad(current + 1) + " / " + pad(slides.length);
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === slides.length - 1;
+      }
+
+      prevBtn.addEventListener("click", () => render(current - 1));
+      nextBtn.addEventListener("click", () => render(current + 1));
+      printBtn.addEventListener("click", () => window.print());
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); render(current + 1); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); render(current - 1); }
+      });
+      render(0);
+    })();
+  </script>
+</body>
+</html>

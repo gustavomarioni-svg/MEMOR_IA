@@ -1,0 +1,40 @@
+{
+  "name": "memor-ia",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "author": "AiCHEMIST S.A. (https://memoria.aichemist.solutions)",
+  "description": "Plataforma multiagéntica open source que ejercita la memoria de adultos mayores con ejercicios de reminiscencia hechos con sus propios recuerdos.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "capturas": "node scripts/capturas.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.2.5",
+    "@mlc-ai/web-llm": "^0.2.89",
+    "dexie": "^4.0.11",
+    "lucide-react": "^0.511.0",
+    "next": "^15.3.2",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@tailwindcss/postcss": "^4.1.7",
+    "@types/node": "^22.15.18",
+    "@types/react": "^19.1.4",
+    "@types/react-dom": "^19.1.4",
+    "eslint": "^9.26.0",
+    "eslint-config-next": "^15.3.2",
+    "tailwindcss": "^4.1.7",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.3"
+  }
+}

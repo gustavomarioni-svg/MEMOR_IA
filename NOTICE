@@ -1,0 +1,35 @@
+Memor_IA
+Copyright 2026 AiCHEMIST S.A. — CUIT 30-71949005-7 (Argentina)
+https://memoria.aichemist.solutions
+
+This product includes software developed by AiCHEMIST S.A.
+Licensed under the Apache License, Version 2.0.
+
+Memor_IA is open source: anyone may use, download, modify, scale and
+improve it under the terms of the Apache License, Version 2.0. The license
+grants permissions of use; it does not transfer ownership. AiCHEMIST S.A.
+remains the owner of the intellectual property rights in Memor_IA (original
+source code, design, documentation and prompts). The Memor_IA and AiCHEMIST
+names, logos and visual identity are trademarks of AiCHEMIST S.A. and are
+not licensed under the Apache License (see TRADEMARKS.md).
+
+Redistributions and derivative works must retain this NOTICE file and the
+copyright notices above, as required by Section 4 of the License.
+
+========================================================================
+Third-party dependencies (all compatible with Apache-2.0):
+========================================================================
+
+- Next.js (next) — MIT License — Vercel, Inc.
+- React / React DOM (react, react-dom) — MIT License — Meta Platforms, Inc.
+- Tailwind CSS (tailwindcss, @tailwindcss/postcss) — MIT License — Tailwind Labs, Inc.
+- TypeScript (typescript) — Apache-2.0 License — Microsoft Corporation
+- Dexie (dexie) — Apache-2.0 License — David Fahlander
+- WebLLM (@mlc-ai/web-llm) — Apache-2.0 License — MLC AI Contributors
+- Lucide React (lucide-react) — ISC License — Lucide Contributors
+- Manrope Variable Font (@fontsource-variable/manrope) — SIL Open Font License 1.1 (OFL-1.1) — Mikhail Sharanda / Fontsource
+- Vitest (vitest) — MIT License — Anthony Fu and Vitest contributors
+- Playwright (@playwright/test) — Apache-2.0 License — Microsoft Corporation
+- ESLint / eslint-config-next — MIT License — OpenJS Foundation / Vercel, Inc.
+- Ilustraciones de demostración (public/demo/*.svg) — Apache-2.0 License — AiCHEMIST (generadas para Memor_IA, sin fotos reales de personas)
+

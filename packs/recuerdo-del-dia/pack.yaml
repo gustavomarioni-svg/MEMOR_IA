@@ -1,0 +1,25 @@
+id: recuerdo-del-dia
+version: 1
+name: Recuerdo del día
+goal: Memoria episódica y conversación
+requires: [photo]
+prefers: [people, place, date]
+levels:
+  - range: [1, 3]
+    turns: 3
+    style: preguntas abiertas con pistas tomadas de la hoja de hechos
+  - range: [4, 7]
+    turns: 4
+    style: preguntas abiertas sin pistas
+  - range: [8, 10]
+    turns: 5
+    style: pedir un relato y profundizar en emociones
+opening: prompts/opening.txt
+safe_fallbacks:
+  - "Contame qué ves en esta foto."
+  - "¿Qué te hace sentir este recuerdo?"
+  - "¿Qué es lo primero que se te viene a la mente al mirar esta foto?"
+success: participacion
+review:
+  clinical_reviewer: null
+

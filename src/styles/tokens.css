@@ -1,0 +1,87 @@
+/*
+ * Memor_IA — Sistema de diseño (Fase 1)
+ * Tokens de color, tipografía, espacio, forma y movimiento.
+ * Referencia: docs/MEMOR_IA_SPEC.md sección 9.
+ */
+
+:root {
+  /* Color — modo claro (papel y tinta) */
+  --paper: #f7f6f2;
+  --surface: #ffffff;
+  --surface-2: #efeeea;
+  --ink: #0a0a0a;
+  --ink-2: #4a4a46;
+  --line: #e4e2dc;
+  --line-future: #c9c6be;
+  --highlight: #00ff00;
+  --highlight-soft: #d8f7d3;
+  --action: #fd007a;
+  --action-ink: #ffffff;
+  --danger: #b3261e;
+
+  /* Barra de nivel (10 pasos: de #FFF2CC a #F1C232 y hasta #E69138) */
+  --level-1: #fff2cc;
+  --level-2: #fce8ab;
+  --level-3: #f9de8a;
+  --level-4: #f6d369;
+  --level-5: #f3ca4d;
+  --level-6: #f1c232;
+  --level-7: #efb633;
+  --level-8: #ecaa35;
+  --level-9: #e99e36;
+  --level-10: #e69138;
+
+  /* Tipografía — Manrope variable autohospedada */
+  --font-sans: "Manrope Variable", "Manrope", system-ui, -apple-system, sans-serif;
+  --text-scale: 1;
+
+  --text-display-size: calc(40px * var(--text-scale));
+  --text-display-leading: calc(44px * var(--text-scale));
+
+  --text-title-size: calc(28px * var(--text-scale));
+  --text-title-leading: calc(34px * var(--text-scale));
+
+  --text-prompt-size: calc(24px * var(--text-scale));
+  --text-prompt-leading: calc(32px * var(--text-scale));
+
+  --text-body-size: calc(20px * var(--text-scale));
+  --text-body-leading: calc(30px * var(--text-scale));
+
+  --text-support-size: calc(17px * var(--text-scale));
+  --text-support-leading: calc(24px * var(--text-scale));
+
+  --text-label-size: calc(15px * var(--text-scale));
+  --text-label-leading: calc(20px * var(--text-scale));
+
+  /* Espacio y composición (grilla de 8 px) */
+  --content-max-width: 560px;
+  --page-gutter: 24px;
+  --block-gap: 32px;
+  --touch-min: 56px;
+  --touch-gap: 12px;
+
+  /* Radios */
+  --radius-card: 16px;
+  --radius-photo: 28px;
+  --radius-pill: 9999px;
+
+  /* Sombra única permitida (tarjeta de foto) */
+  --shadow-photo: 0 12px 40px rgba(10, 10, 10, 0.08);
+
+  /* Movimiento */
+  --duration-fast: 200ms;
+  --duration-normal: 300ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Foco accesible (3 px en --ink con separación) */
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 1ms;
+    --duration-normal: 1ms;
+  }
+}
+
